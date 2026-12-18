@@ -28,16 +28,17 @@ public class PlayerShooter : MonoBehaviour
 
         Debug.DrawRay(_firePoint.position, _firePoint.forward * 100f, Color.red);
 
-        if (!Physics.Raycast(ray, out RaycastHit hit, _range, _enemyLayer | _obstacleLayer, QueryTriggerInteraction.Ignore)) return;
+        if (Physics.Raycast(ray, out RaycastHit hit, _range, _obstacleLayer, QueryTriggerInteraction.Ignore)) return;
 
-        if (((1 << hit.collider.gameObject.layer) & _enemyLayer) == 0)
+        if (Physics.Raycast(ray, out RaycastHit correctHit, _range, _enemyLayer, QueryTriggerInteraction.Ignore))
         {
-            return;
-        }
+            bool succes = correctHit.collider.TryGetComponent<IDamageble>(out var damageble);
 
-        if(hit.collider.TryGetComponent<IDamageble>(out var damageble))
-        {
-            damageble.TakeDamage(_damage);
+            if(succes)
+            {
+                damageble.TakeDamage(_damage);
+                Debug.Log("Урон нанесся");
+            }
         }
     }
 }
