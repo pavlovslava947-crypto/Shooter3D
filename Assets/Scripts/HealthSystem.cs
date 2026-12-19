@@ -10,6 +10,8 @@ public class HealthSystem : MonoBehaviour, IDamageble
     {
         _currentHealth -= amout;
 
+        Debug.Log($"хп: {_currentHealth}, имя: {gameObject.name}");
+
         if (_currentHealth <= 0)
         {
             Die();
