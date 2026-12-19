@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Unity MCP bridge",
+    "description": "Connects the agent to the Shooter3D Unity Editor through MCP for Unity 10.3.0: inspect scenes, GameObjects and assets, edit scripts, run tests and builds. Tools are loaded on demand. The local Python server starts with DeepSeek Harness; the Unity Editor must be open for scene operations."
+  }
+}

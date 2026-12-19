@@ -1,0 +1,21 @@
+- insert:
+    - id: mcp-server-unity
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: unity
+        transport: stdio
+        command: 'C:/Users/pavlo/Documents/GitHub/Shooter3D/.unity-mcp/venv/Scripts/mcp-for-unity.exe'
+        args:
+          - '--transport'
+          - 'stdio'
+        cwd: 'C:/Users/pavlo/Documents/GitHub/Shooter3D'
+        env:
+          APPDATA: 'C:/Users/pavlo/Documents/GitHub/Shooter3D/.unity-mcp/appdata'
+          PYTHONIOENCODING: 'utf-8'
+          PYTHONUNBUFFERED: '1'
+          UNITY_MCP_LOG_DIR: 'C:/Users/pavlo/Documents/GitHub/Shooter3D/.unity-mcp/logs'
+          UNITY_MCP_DEFAULT_INSTANCE: 'Shooter3D'
+          DISABLE_TELEMETRY: '1'
+        startupTimeoutMs: 60000
+        toolCallTimeoutMs: 180000
+        toolLoading: on-demand
