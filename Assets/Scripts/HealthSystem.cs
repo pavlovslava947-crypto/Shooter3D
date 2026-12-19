@@ -1,14 +1,25 @@
+using System;
 using UnityEngine;
 
 public class HealthSystem : MonoBehaviour, IDamageble
 {
     [SerializeField] private float _currentHealth = 100f;
 
+    public event Action<float> PlayerHealthChanged;
+
     public float CurrentHealth => _currentHealth;
 
     public void TakeDamage(float amout)
     {
+        AudioController.Instance.PlaySound("hit");
+        AudioController.Instance.RandomPitch(0.9f, 1.3f);
+
         _currentHealth -= amout;
+
+        if (gameObject.tag == "Player")
+        {
+            PlayerHealthChanged?.Invoke(CurrentHealth);
+        }
 
         Debug.Log($"хп: {_currentHealth}, имя: {gameObject.name}");
 
@@ -16,6 +27,16 @@ public class HealthSystem : MonoBehaviour, IDamageble
         {
             Die();
         }
+    }
+
+    public void IncreaseHealth(float amout)
+    {
+        if (_currentHealth >= 100) return;
+
+        _currentHealth += amout;
+        PlayerHealthChanged?.Invoke(CurrentHealth);
+
+        Debug.Log(_currentHealth.ToString());
     }
 
     private void Die()

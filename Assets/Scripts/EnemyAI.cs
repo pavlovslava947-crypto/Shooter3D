@@ -5,7 +5,6 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class EnemyAI : MonoBehaviour
 {
-    [SerializeField] private Transform[] _patrolPoints;
     [SerializeField] private LayerMask _playerMask;
     [SerializeField] private float _maxTime = 5f;
     [SerializeField] private float _playerDetactionDistance = 100f;
@@ -19,12 +18,15 @@ public class EnemyAI : MonoBehaviour
     private State _state;
     private float _timer;
     private float _patrolSpeed;
+    private Transform[] _patrolPoints;
 
     public event Action<IDamageble> PlayerAttack;
 
     void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
+
+        InitPatrolPoints();
     }
 
     private void Start()
@@ -46,6 +48,17 @@ public class EnemyAI : MonoBehaviour
         {
             GoToNextPatrolPoint();
             _timer = _maxTime;
+        }
+    }
+
+    private void InitPatrolPoints()
+    {
+        GameObject[] patrolObjects = GameObject.FindGameObjectsWithTag("Patrol");
+        _patrolPoints = new Transform[patrolObjects.Length];
+
+        for (int i = 0; i < patrolObjects.Length; i++)
+        {
+            _patrolPoints[i] = patrolObjects[i].transform;
         }
     }
 
