@@ -31,9 +31,12 @@ public class HealthSystem : MonoBehaviour, IDamageble
 
     public void IncreaseHealth(float amout)
     {
-        if (_currentHealth >= 100) return;
+        if (_currentHealth >= 100f) return;
 
         _currentHealth += amout;
+
+        if (_currentHealth >= 100f) _currentHealth = 100f;
+
         PlayerHealthChanged?.Invoke(CurrentHealth);
 
         Debug.Log(_currentHealth.ToString());
