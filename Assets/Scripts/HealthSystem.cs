@@ -6,13 +6,13 @@ public class HealthSystem : MonoBehaviour, IDamageble
     [SerializeField] private float _currentHealth = 100f;
 
     public event Action<float> PlayerHealthChanged;
-
+    public event Action PlayerDie;
     public float CurrentHealth => _currentHealth;
 
     public void TakeDamage(float amout)
     {
         AudioController.Instance.PlaySound("hit");
-        AudioController.Instance.RandomPitch(0.9f, 1.3f);
+        AudioController.Instance.RandomPitch(0.9f, 1.4f);
 
         _currentHealth -= amout;
 
@@ -41,6 +41,8 @@ public class HealthSystem : MonoBehaviour, IDamageble
 
     private void Die()
     {
-        Destroy(gameObject);
+        if (gameObject.tag == "Player") PlayerDie?.Invoke();
+
+        if (gameObject.tag == "Enemy") Destroy(gameObject);
     }
 }
